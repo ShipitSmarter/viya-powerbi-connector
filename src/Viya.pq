@@ -30,14 +30,14 @@ shared Viya.Feed = Value.ReplaceType(
 ViyaFeedType = type function (
     tenant as (type text meta [
         Documentation.FieldCaption = "Tenant Name",
-        Documentation.FieldDescription = "Your Viya tenant name (e.g. 'acme'). The connector will connect to https://{tenant}.viya.me/api/shipping/odata/v1",
+        Documentation.FieldDescription = "Your Viya tenant name (e.g. 'acme'). The connector will connect to https://{tenant}.viya.me/api/shipping/odata/v2",
         Documentation.SampleValues = {"acme"}
     ]),
     optional options as (type nullable [
         optional url = (type text meta [
             Documentation.FieldCaption = "OData Service URL",
             Documentation.FieldDescription = "Override the default URL to connect to a non-standard environment (e.g. test or staging).",
-            Documentation.SampleValues = {"https://acme.test.viya.me/api/shipping/odata/v1"}
+            Documentation.SampleValues = {"https://acme.test.viya.me/api/shipping/odata/v2"}
         ])
     ] meta [
         Documentation.FieldCaption = "Advanced"
@@ -64,7 +64,7 @@ ViyaImpl = (tenant as text, optional options as nullable record) as table =>
     let
         url = if options <> null and Record.HasFields(options, "url") and options[url] <> null and options[url] <> ""
             then options[url]
-            else "https://" & tenant & ".viya.me/api/shipping/odata/v1",
+            else "https://" & tenant & ".viya.me/api/shipping/odata/v2",
         pat = Extension.CurrentCredential()[Key],
         headers = [#"x-api-pat" = pat],
         source = OData.Feed(

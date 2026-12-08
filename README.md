@@ -32,7 +32,7 @@ This custom connector solves that by:
 
 1. In Power BI Desktop, click **Get Data** and search for **Viya**
 2. Select **Viya** and click **Connect**
-3. Enter your **tenant name** (e.g. `acme`) — the connector will connect to `https://{tenant}.viya.me/api/shipping/odata/v1`
+3. Enter your **tenant name** (e.g. `acme`) — the connector will connect to `https://{tenant}.viya.me/api/shipping/odata/v2`
 4. For non-standard environments (e.g. test or staging), expand the **Advanced** section and enter a full URL in the **OData Service URL** field to override the default
 5. When prompted for credentials, enter your **Personal Access Token** in the _Key_ field
 6. Click **Connect** — the navigator will show all available entity sets
@@ -67,7 +67,7 @@ Query folding is automatic — apply filters and column selections in Power Quer
 In Power Query Editor, filtering the **Consignments** table to a specific date range generates a folded OData request like:
 
 ```
-GET https://acme.viya.me/api/shipping/odata/v1/Consignments
+GET https://acme.viya.me/api/shipping/odata/v2/Consignments
     ?$filter=CreatedAt ge 2025-01-01T00:00:00Z and CreatedAt lt 2025-02-01T00:00:00Z
     &$select=Id,Reference,Status,CreatedAt
     &$orderby=CreatedAt desc
@@ -79,7 +79,7 @@ No data outside the filter range is transferred.
 ## How it works
 
 1. The user enters their **tenant name** in the connector dialog (e.g. `acme`). An expandable **Advanced** section offers an optional **OData Service URL** field to override the default for non-standard environments
-2. The connector builds the effective OData URL: `https://{tenant}.viya.me/api/shipping/odata/v1`
+2. The connector builds the effective OData URL: `https://{tenant}.viya.me/api/shipping/odata/v2`
 3. Power Query prompts for credentials using **Key** authentication — a single text field labelled _Personal Access Token_
 4. At runtime, the connector reads the stored PAT via `Extension.CurrentCredential()[Key]`
 5. It passes the PAT as an `x-api-pat` header in the **second argument** to `OData.Feed(url, headers, options)`
